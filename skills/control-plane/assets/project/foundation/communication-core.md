@@ -46,10 +46,10 @@ AI 向用户产出时，素材和依据从用户上下文来，不是 AI 自己�
 
 ＜?...!＞
 - **交流内核【1】【2】【3】**：[交流方法原话](#交流方法原话)
-- <a id="引导词"></a>**引导词**：[引导词原文](skills/mattpocock/writing-great-skills/writing-great-skills.md#leading-words)
-- **上下文指针**：[上下文指针原文](skills/mattpocock/writing-for-agents/writing-for-agents.md#context-pointers)
-- **matt总结的方法论**:[matt总结的方法论原文](skills/mattpocock/writing-for-agents/writing-for-agents.md).writing-for-agents和writing-great-skills里面的方法论如sediment等引导词GLOSSARY
-- <a id="content-growth"></a><a id="内容取舍"></a>**Pruning**：[Pruning 原文](skills/mattpocock/writing-for-agents/writing-for-agents.md#pruning) · [术语原文](skills/mattpocock/writing-great-skills/GLOSSARY.md#pruning)
+- <a id="引导词"></a>**引导词**：[引导词原文](skills/mattpocock/writing-great-skills/SKILL.md#leading-words)
+- **上下文指针**：[上下文指针原文](skills/mattpocock/writing-for-agents/SKILL.md#context-pointers)
+- **matt总结的方法论**:[matt总结的方法论原文](skills/mattpocock/writing-for-agents/SKILL.md).writing-for-agents和writing-great-skills里面的方法论如sediment等引导词GLOSSARY
+- <a id="content-growth"></a><a id="内容取舍"></a>**Pruning**：[Pruning 原文](skills/mattpocock/writing-for-agents/SKILL.md#pruning) · [术语原文](skills/mattpocock/writing-great-skills/GLOSSARY.md#pruning)
 - **产出与问题探讨**：[产出与问题探讨原话](#production-principles)
 - **内容维护**：[内容维护原则](关于内容维护.md#maintenance-principles)
 - **控制面设计原则**：[设计原则原话](../ORIGINAL-INTENT.md#u199) （no-op暂且无视）
@@ -75,7 +75,7 @@ AI 向用户产出时，素材和依据从用户上下文来，不是 AI 自己�
 ## 大脑工作流程【1】【2】【3】
 
 ＜?...!＞
-处理本轮任务时，走[控制面和领域面工作流程](control-plane/workflow.md#workflow)。工作流程怎么来、为什么这样组合，见[工作流程原话](../ORIGINAL-INTENT.md#u219)。
+处理本轮任务时，走[控制面和领域面工作流程](../.agents/skills/control-domain-workflow/SKILL.md#workflow)。工作流程怎么来、为什么这样组合，见[工作流程原话](../ORIGINAL-INTENT.md#u219)。
 ＜/?...!＞
 
 <a id="交流与重构"></a>

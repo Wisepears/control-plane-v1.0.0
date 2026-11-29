@@ -1,4 +1,3 @@
-<!-- control-plane:start -->
 # 仓库智能体说明
 
 ＜?...!＞
@@ -31,7 +30,7 @@
 
 对照本轮适用的控制面原话逐句核对理解，再读取本轮任务材料。交付时说明实际采用的引导词和由此采取的动作。见[U46](ORIGINAL-INTENT.md#u46)、[U169](ORIGINAL-INTENT.md#u169)。
 
-读完必读材料后，本轮任务走[控制面和领域面工作流程](foundation/control-plane/workflow.md#workflow)。
+读完必读材料后，本轮任务走[控制面和领域面工作流程](.agents/skills/control-domain-workflow/SKILL.md#workflow)。
 
 受限任务按各自资料包的读取范围执行。
 
@@ -43,6 +42,5 @@
 
 ### 交流记录
 
-调整项目协作、工作流或产出方式前，查阅[痛点文档](痛点文档.md#更新规则)中与本轮相关的条目。用户主动调用或发出约定口令时，进入[痛点综合技能](foundation/control-plane/pain-point-synthesis.md#我的触发词)。用户要求登记、继续、归档或整理搁置讨论时，进入[搁置讨论技能](foundation/control-plane/deferred-discussion-list.md#我的触发词)。
+调整项目协作、工作流或产出方式前，查阅[痛点文档](痛点文档.md#更新规则)中与本轮相关的条目。用户主动调用或发出约定口令时，进入[痛点综合技能](.agents/skills/pain-point-synthesis/SKILL.md#我的触发词)。用户要求登记、继续、归档或整理搁置讨论时，进入[搁置讨论技能](.agents/skills/deferred-discussion-list/SKILL.md#我的触发词)。
 ＜/?...!＞
-<!-- control-plane:end -->

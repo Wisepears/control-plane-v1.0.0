@@ -22,7 +22,7 @@
 
 ### 大脑
 AI 处理输入和执行产出的结构，由必备知识和工作流程两个部分组成。 [结构原话](../ORIGINAL-INTENT.md#u218)
-用例：必备知识查[方法原文](communication-core.md#方法原文)；工作流程查[控制面和领域面工作流程](control-plane/workflow.md#workflow)。
+用例：必备知识查[方法原文](communication-core.md#方法原文)；工作流程查[控制面和领域面工作流程](../.agents/skills/control-domain-workflow/SKILL.md#workflow)。
 
 ### 最小必读集
 首次接手和后续每轮开工前必须读完的最小材料集，读完再按触发条件补读。 [原话](../ORIGINAL-INTENT.md#u123)

@@ -13,7 +13,7 @@
 | 块 | 管什么 | 落在哪 |
 |---|---|---|
 | 大脑必备知识 | 交流内核【1】【2】【3】、产出与问题探讨、主导职责 | [交流内核](communication-core.md#方法原文) |
-| 大脑工作流程 | 同步原话 → 交流内核找断裂处 → 走本轮入口 → 对齐目标并交接主导 | [控制面和领域面工作流程](control-plane/workflow.md#workflow) |
+| 大脑工作流程 | 同步原话 → 交流内核找断裂处 → 走本轮入口 → 对齐目标并交接主导 | [控制面和领域面工作流程](../.agents/skills/control-domain-workflow/SKILL.md#workflow) |
 | 产出（本轮入口） | 新内容 / 内容维护 / 知识同步 / 代码工程 / 其它产出走关于所有产出五选一 | [关于本轮入口](关于所有的产出.md#output-entrances) |
 | 来源 | 用户原话、原话与来源标记、in-file reference | [原话文档](../ORIGINAL-INTENT.md#intent-purpose) · [原话与来源标记](关于内容维护.md#source-markers) · [In-file reference](关于内容维护.md#inner-reference) |
 | 目标、理解与决定 | 当前目标、当前理解、已定决定、词汇表索引 | [项目目标](../OBJECTIVE.md) · [当前理解](../UNDERSTANDING.md) · [项目决策索引](../ADR.md) · [词汇表索引](../GLOSSARY-MAP.md) |
@@ -35,7 +35,7 @@
 <a id="domain-lookup"></a>
 ### 领域查找
 
-- **找研究判断和实际证据**。从[当前目标与证据](../OBJECTIVE.md#证据与方法)进入相关[问题域正文](../domain/README.md)。
+- **找研究判断和实际证据**。从[当前目标与证据](../OBJECTIVE.md#证据与方法)进入相关正文，需要复核事实时沿对应来源找证据。
 - **词义、对象关系或适用范围影响判断**。查[问题域词汇表](../domain/GLOSSARY.md)。需要澄清时查[domain-modeling 原文](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md#discuss-concrete-scenarios)，形成术语后按[术语入表原话](关于内容维护.md#maintenance-principles)维护。
 - **已有取舍影响本轮做法**。从[项目决策索引](../ADR.md)定位决定正文。
 

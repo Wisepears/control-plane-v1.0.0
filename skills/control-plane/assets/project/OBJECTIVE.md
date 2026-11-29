@@ -33,7 +33,7 @@
 <a id="交付和完成标准"></a>
 ## 证据与方法
 
-[问题域正文](domain/README.md) · [决定索引](ADR.md)
+[问题域词汇表](domain/GLOSSARY.md) · [决定索引](ADR.md)
 
 文档变更和冲突按[内容维护约定](foundation/关于内容维护.md#governance)处理。
 ＜/?...!＞
