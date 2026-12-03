@@ -6,8 +6,8 @@
 [项目入口原话](ORIGINAL-INTENT.md#u129)
 
 - **控制面**。首次接手或需要定位项目规则时，查[控制面导航](foundation/README.md#control-plane)。
-- **领域面**。需要领域定义、决定或证据时，查[领域面](foundation/README.md#problem-domain)。
-- **AI 的理解**。需要定位协作入口时，查[协作方式](foundation/README.md#collaboration)。
+- **领域面**。需要领域定义、决定或证据时，查[领域面](GLOSSARY-MAP.md)。
+- **AI 的理解**。需要定位协作入口时，查[协作方式](foundation/关于所有的产出.md#output-entrances)。
 - **原话与来源标记**。核对内容出处和优先级时查[标记原话](foundation/关于内容维护.md#source-markers)。
 
 ## 每轮必读
@@ -20,7 +20,7 @@
 2. [`OBJECTIVE.md`](OBJECTIVE.md)。核对当前目标。
 3. [`UNDERSTANDING.md`](UNDERSTANDING.md)。核对对控制面和问题域的当前理解。
 4. [`ORIGINAL-INTENT.md`](ORIGINAL-INTENT.md#intent-purpose)。读[目标原话](ORIGINAL-INTENT.md#u19)、[协作原话](ORIGINAL-INTENT.md#u129)和本轮相关原话的完整条目。按当前问题定位条目。
-5. [`ADR.md`](ADR.md)。读决定索引，相关决定的正文按条目补读。
+5. [`domain/ADR/`](domain/ADR/) · [`src/ADR/`](src/ADR/)。按上下文读决定索引，相关决定的正文按条目补读。
 6. [`GLOSSARY-MAP.md`](GLOSSARY-MAP.md)。按当前问题定位到对应上下文的词汇表条目。
 
 ### 触发补读

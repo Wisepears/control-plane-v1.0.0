@@ -1,4 +1,4 @@
-# 控制面 v1.0.3
+# 控制面 v1.0.4
 
 这个仓库提供一个 Codex 技能，把控制面和领域面的骨架装进新项目。
 
@@ -24,7 +24,7 @@
 
 ## 在另一台机器使用
 
-从 [v1.0.3](https://github.com/Wisepears/control-plane-v1.0.0/tree/v1.0.3) 获取仓库，把 skills/control-plane 整个目录复制到用户主目录下的 .agents/skills 目录。用 Codex 打开目标项目调用该技能。也可以直接从仓库用 Python 3.9 或更新版本运行：
+从 [v1.0.4](https://github.com/Wisepears/control-plane-v1.0.0/tree/v1.0.4) 获取仓库，把 skills/control-plane 整个目录复制到用户主目录下的 .agents/skills 目录。用 Codex 打开目标项目调用该技能。也可以直接从仓库用 Python 3.9 或更新版本运行：
 
 ~~~text
 python skills/control-plane/scripts/initialize.py --target "<项目根目录>" --dry-run

@@ -47,16 +47,17 @@
  [原话](../ORIGINAL-INTENT.md#u241) 
 
 ### 分布式定义
-来自matt的great skill，请前往查找原文。是预训练过程的紧凑概念
+来自matt的great skill，请前往查找原文。是预训练过程的紧凑概念。已在项目skill中。
 [原话](../ORIGINAL-INTENT.md#u241)
 
 ### 垂直切片
-来自matt的great skill，请前往查找原文。
+来自matt的great skill，请前往查找原文。已在项目skill中。
 
 ### wayfinder 流程
-来自matt的wayfinder，请前往查找原文
+来自matt的wayfinder的一整套全流程，请前往查找原文，已在本地skill集中
 
-
+### ADR
+来自matt的domain-modeling请前往查找原文,已在本地skill集中
 ## 待从原话澄清的术语
 
 以下控制面术语在你的原话中出现且影响判断，定义和具体用例待从对应用户原话提取。
