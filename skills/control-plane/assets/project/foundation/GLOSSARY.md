@@ -10,23 +10,16 @@
 ＜/!!＞
 [原话](../ORIGINAL-INTENT.md#u128)
 
-## 术语
+## 原话术语和引导词（matt的定义或者来自我原话的分布式的抽象定义，所以不需要下定义，但是要学会使用）
 
 ### 控制面
-项目里确定目标、已有取舍、怎样探讨问题和组织产出的那一层，是项目内最高优先级。 [职能原话](../ORIGINAL-INTENT.md#u129) · [依赖倒置原话](../ORIGINAL-INTENT.md#u213)
-用例：每轮开工先读哪些、决定写进 ADR 还是 UNDERSTANDING，都由控制面判断；具体落在哪查[控制面结构](README.md#control-plane)。
+[职能原话](../ORIGINAL-INTENT.md#u129) · [依赖倒置原话](../ORIGINAL-INTENT.md#u213)
 
 ### 领域面
-按具体问题组织术语、前提和证据的那一层，和控制面分工：控制面管怎么做，领域面管判断依据。 [职能原话](../ORIGINAL-INTENT.md#u129) · [语义中心原话](../ORIGINAL-INTENT.md#u172)
-用例：判断两组结果是否可比，从领域面查指标定义和对照口径，不是从控制面查。
+[职能原话](../ORIGINAL-INTENT.md#u129) · [语义中心原话](../ORIGINAL-INTENT.md#u172)
 
 ### 大脑
-AI 处理输入和执行产出的结构，由必备知识和工作流程两个部分组成。 [结构原话](../ORIGINAL-INTENT.md#u218)
-用例：必备知识查[方法原文](communication-core.md#方法原文)；工作流程查[控制面和领域面工作流程](../.agents/skills/control-domain-workflow/SKILL.md#workflow)。
-
-### 最小必读集
-首次接手和后续每轮开工前必须读完的最小材料集，读完再按触发条件补读。 [原话](../ORIGINAL-INTENT.md#u123)
-用例：每轮开工先读 AGENTS 最小必读集 6 项，再按本轮任务触发补读。
+[结构原话](../ORIGINAL-INTENT.md#u218)
 
 ### 产出
 
@@ -35,16 +28,6 @@ AI 处理输入和执行产出的结构，由必备知识和工作流程两个�
 ＜/!!＞
 [原话](../ORIGINAL-INTENT.md#u122)
 
-用例：推理下一个字、生成对用户的回复、生成对别的 AI 和对自己等沟通、生成代码、生成文件文档，都属于产出。
-
-### 重构
-
-＜!!＞
-重构是一种能指和所指断裂处，分析问题的方式，不是简单的重构某个东西，它是方法论
-＜!!＞
-[原话](../ORIGINAL-INTENT.md#u136)
-
-用例：追问暴露上一版答案的断裂时。
 ### 引导词
 
 ＜!!＞
@@ -52,8 +35,27 @@ AI 处理输入和执行产出的结构，由必备知识和工作流程两个�
 ＜/!!＞
 [原话](../ORIGINAL-INTENT.md#u158)
 
-定义：预训练里已有的紧凑概念，作为 token 反复出现，定义分散累积在各次出现处，不展开成句子。出现的次数就是它的定义。[Leading Word 原文](skills/mattpocock/writing-great-skills/GLOSSARY.md#leading-word)
-用例：用“引导词”约束 AI 的沟通和产出，收敛到用户关心的内容。
+定义：[Leading Word 原文](skills/mattpocock/writing-great-skills/GLOSSARY.md#leading-word)
+
+
+
+### 问题域
+[原话](../ORIGINAL-INTENT.md#u172)
+
+
+### 高层语义驱动开发
+ [原话](../ORIGINAL-INTENT.md#u241) 
+
+### 分布式定义
+来自matt的great skill，请前往查找原文。是预训练过程的紧凑概念
+[原话](../ORIGINAL-INTENT.md#u241)
+
+### 垂直切片
+来自matt的great skill，请前往查找原文。
+
+### wayfinder 流程
+来自matt的wayfinder，请前往查找原文
+
 
 ## 待从原话澄清的术语
 
