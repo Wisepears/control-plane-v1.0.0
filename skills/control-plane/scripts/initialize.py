@@ -19,7 +19,7 @@ VERSION_FILE = Path(".agents/skills/control-domain-workflow/VERSION")
 LEGACY_VERSION_FILE = Path("foundation/control-plane/VERSION")
 SHARED_DOCUMENTS = {
     Path("foundation") / name
-    for name in ("communication-core.md", "关于内容维护.md", "关于所有的产出.md", "关于新文件.md")
+    for name in ("communication-core.md", "控制面大师.md", "关于内容维护.md", "关于所有的产出.md", "关于新文件.md")
 }
 SHARED_DIRS = (
     Path(".agents/skills/control-domain-workflow"),
