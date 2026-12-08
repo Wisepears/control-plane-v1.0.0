@@ -14,9 +14,9 @@
 
 ### 最小必读集
 
-1. [`foundation/communication-core.md`](foundation/communication-core.md)。读交流内核及产出与问题探讨的规则。
-2. [`OBJECTIVE.md`](OBJECTIVE.md)。核对当前目标。
-3. [`UNDERSTANDING.md`](UNDERSTANDING.md)。核对对控制面和问题域的当前理解。
+1. [`foundation/communication-core.md`](foundation/communication-core.md)。。
+2. [`OBJECTIVE.md`](OBJECTIVE.md)。
+3. [`UNDERSTANDING.md`](UNDERSTANDING.md)。
 4. [`ORIGINAL-INTENT.md`](ORIGINAL-INTENT.md#intent-purpose)。读[目标原话](ORIGINAL-INTENT.md#u19)、[协作原话](ORIGINAL-INTENT.md#u129)和本轮相关原话的完整条目。按当前问题定位条目。
 5. [`domain/ADR/`](domain/ADR/) · [`src/ADR/`](src/ADR/)。按上下文读决定索引，相关决定的正文按条目补读。
 6. [`GLOSSARY-MAP.md`](GLOSSARY-MAP.md)。按当前问题定位到对应上下文的词汇表条目。
