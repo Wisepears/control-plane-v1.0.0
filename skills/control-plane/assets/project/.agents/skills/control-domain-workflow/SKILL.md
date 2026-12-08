@@ -20,12 +20,23 @@ description: 控制面和领域面的每轮工作流程。新任务、追问或�
 3. **走本轮入口，继续推进。** 从[本轮入口](../../../foundation/关于所有的产出.md#output-entrances)选择解决问题的做法，把结果按[知识同步入口](../../../foundation/communication-core.md#knowledge-sync)交给用户。然后以目标、新理解、已同步的结果和用户当前问题继续推进。执行中遇到新的断裂处，回到第 2 步，核对后再接回本轮入口。
 4. **对齐目标并交接主导。** 按[目标对齐原话](../../../OBJECTIVE.md#goal-alignment)核对交付，逐条对照该原话列出的要求，未满足的项回到第 3 步补齐。交付中须含：本轮实际进展、当前问题的解答、下一步主导计划；每条判断附它依赖的原话锚点、决定或证据链接，无出处的判断视为未完成。将下一件要做的事、它要解决的缺口和完成依据更新到[主导栏目](../../../UNDERSTANDING.md#leadership)，供下一轮接着做。用户追问时，本轮交付到此结束；追问作为下一轮的新原话，从第 1 步重新开始，并用【2】重构上一轮受影响的解释。 ＜/?...!＞
 
-<a id="write-back-locations"></a>
 
+### 最小必读集
+
+1. [`foundation/communication-core.md`](foundation/communication-core.md)。。
+2. [`OBJECTIVE.md`](OBJECTIVE.md)。
+3. [`UNDERSTANDING.md`](UNDERSTANDING.md)。
+4. [`ORIGINAL-INTENT.md`](ORIGINAL-INTENT.md#intent-purpose)。读[目标原话](ORIGINAL-INTENT.md#u19)、[协作原话](ORIGINAL-INTENT.md#u129)和本轮相关原话的完整条目。按当前问题定位条目。
+5. [`domain/ADR/`](domain/ADR/) · [`src/ADR/`](src/ADR/)。按上下文读决定索引，相关决定的正文按条目补读。
+6. [`GLOSSARY-MAP.md`](GLOSSARY-MAP.md)。按当前问题定位到对应上下文的词汇表条目。
+
+
+<a id="write-back-locations"></a>
+mermaid展示了workflow的一个工作流程
 mermaid节点的相关内容被定义为一个动作
 ```mermaid
 flowchart TD
-    A["AGENTS.md#每轮必读"] --> B["最小必读集"]
+    B["最小必读集"]
     B --> B1["1 communication-core"]
     B --> B2["2 OBJECTIVE"]
     B --> B3["3 UNDERSTANDING"]
