@@ -1,4 +1,4 @@
-# 控制面 v1.0.22
+# 控制面 v1.0.23
 
 这个仓库提供一个 Codex 技能，把控制面和领域面的骨架装进新项目。
 
@@ -12,7 +12,7 @@
 | [assets/project/](skills/control-plane/assets/project) | 可直接浏览的项目模板 | 按原目录放到新项目根目录。例如 AGENTS.md 放到项目根目录，foundation/communication-core.md 放到项目的 foundation/ 目录，.agents/skills/control-domain-workflow/SKILL.md 放到项目的同名目录 |
 | [scripts/initialize.py](skills/control-plane/scripts/initialize.py) | 把项目模板放到目标项目 | 它随技能安装 |
 
-在 GitHub 上可以直接从[模板的 AGENTS.md](skills/control-plane/assets/project/AGENTS.md) 点进去。初始化完成后，从新项目的 AGENTS.md 开始读；主 agent 按它的指引转到 主AGENTS.md。
+在 GitHub 上可以直接从[模板的 AGENTS.md](skills/control-plane/assets/project/AGENTS.md) 点进去。初始化完成后，从新项目的 AGENTS.md 开始读；主 agent 按它的指引转到 主AGENT.md。
 
 ## 在新项目初始化
 
@@ -24,7 +24,7 @@
 
 ## 在另一台机器使用
 
-从 [v1.0.22](https://github.com/Wisepears/control-plane-v1.0.0/tree/v1.0.22) 获取仓库，把 skills/control-plane 整个目录复制到用户主目录下的 .agents/skills 目录。用 Codex 打开目标项目调用该技能。也可以直接从仓库用 Python 3.9 或更新版本运行：
+从 [v1.0.23](https://github.com/Wisepears/control-plane-v1.0.0/tree/v1.0.23) 获取仓库，把 skills/control-plane 整个目录复制到用户主目录下的 .agents/skills 目录。用 Codex 打开目标项目调用该技能。也可以直接从仓库用 Python 3.9 或更新版本运行：
 
 ~~~text
 python skills/control-plane/scripts/initialize.py --target "<项目根目录>" --dry-run
