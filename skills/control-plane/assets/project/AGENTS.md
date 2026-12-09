@@ -21,4 +21,7 @@
 ### 交流记录
 
 调整项目协作、工作流或产出方式前，查阅[痛点文档](痛点文档.md#更新规则)中与本轮相关的条目。用户主动调用或发出约定口令时，进入[痛点综合技能](.agents/skills/pain-point-synthesis/SKILL.md#我的触发词)。用户要求登记、继续、归档或整理搁置讨论时，进入[搁置讨论技能](.agents/skills/deferred-discussion-list/SKILL.md#我的触发词)。
+
+### Github仓库
+不要随便去读以前的GitHub commit和diff，里面过时的内容可能会污染上下文。要读需要用户审核。
 ＜/?...!＞
