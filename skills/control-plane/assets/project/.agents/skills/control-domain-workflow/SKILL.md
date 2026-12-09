@@ -21,15 +21,6 @@ description: 控制面和领域面的每轮工作流程。新任务、追问或�
 5. **主Agent控制子Agent交接主导。** 子Agnet按[目标对齐原话](../../../OBJECTIVE.md#goal-alignment)核对交付，逐条对照该原话列出的要求，未满足的项回到第 3 步补齐。主Agent交付中须含：展示向用户子Agent本轮实际进展、当前问题的解答、下一步主导计划。将下一件要做的事更新到[主导栏目](../../../UNDERSTANDING.md#leadership)，供下一轮接着做。用户追问时，本轮交付到此结束；追问作为下一轮的新原话，从第 1 步重新开始，并用【2】重构上一轮受影响的解释。 ＜/?...!＞
 6. **主Agent在即时检查子Agent的产出是否符合上层控制面** 核查输出只指控制面条目和位置，不给问题域改法。主Agent只读子Agent返回和它写回的位置。主Agent发现子Agent执行中遇到新的控制面断裂处，回到第 2 步，核对后再接回本轮入口。循环回退时由主Agent控制。核对子Agent本次动作和产出是否符合大脑方法论以及回答问题域在控制面层面所需的前文一切内容（大脑方法论，或经过了关于所有产出，问题域优先等一切控制面上层内容）
 
-### 子Agent的最小必读集
-
-1. [`foundation/communication-core.md`](../../../foundation/communication-core.md)。。
-2. [`OBJECTIVE.md`](../../../OBJECTIVE.md)。
-3. [`UNDERSTANDING.md`](../../../UNDERSTANDING.md)。
-4. [`ORIGINAL-INTENT.md`](../../../ORIGINAL-INTENT.md#intent-purpose)。读[目标原话](../../../ORIGINAL-INTENT.md#u19)、[协作原话](../../../ORIGINAL-INTENT.md#u129)和本轮相关原话的完整条目（由主Agent发交给子Agent，不要让子Agent擅自去看原话文件夹）。按当前问题定位条目。
-5. [`domain/ADR/`](domain/ADR/) · [`src/ADR/`](src/ADR/)。按上下文读决定索引，相关决定的正文按条目补读。子Agent会按需读，主Agent在收到子Agent产出以后检查是否符合控制面的时候才读。
-6. [`GLOSSARY-MAP.md`](../../../GLOSSARY-MAP.md)。按当前问题定位到对应上下文的词汇表条目。
-
 
 <a id="write-back-locations"></a>
 mermaid展示了workflow的一个工作流程
