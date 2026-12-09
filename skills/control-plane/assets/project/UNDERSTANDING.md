@@ -4,19 +4,15 @@
 <a id="control-understanding"></a>
 ## 控制面
 
-控制面是最高优先级 [方法原文](foundation/communication-core.md#方法原文) · [控制面导航](foundation/README.md#control-plane) · [每轮必读](AGENTS.md#每轮必读) · [工作流](.agents/skills/control-domain-workflow/SKILL.md#workflow)
-
-复跑要求：严格按节点模板展开，内核使用、真实循环和 mermaid链路 可见；。 [u268](ORIGINAL-INTENT.md#u268)
-
-用户要求看实际控制面思考链，不接受事后展示；按节点推进，每一步判断要能解释下一步读什么/写什么。 [u273](ORIGINAL-INTENT.md#u273)
-
+控制面是最高优先级 [方法原文](foundation/communication-core.md#方法原文)  · [工作流](.agents/skills/control-domain-workflow/SKILL.md#workflow)
 
 <a id="problem-understanding"></a>
-## 问题域
+## 问题域理解
 
 
 <a id="leadership"></a>
-## 下一步主导
+## 下一轮主导
 
 
 ＜/?...!＞
+不要动这个框架结构而是往里面写内容
