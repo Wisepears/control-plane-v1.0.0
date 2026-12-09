@@ -16,7 +16,7 @@ disable-model-invocation: true
 
 ## 按需读取
 
-- 准备归档或整理时，查[Pruning 原文](../../../foundation/skills/mattpocock/writing-for-agents/SKILL.md#pruning)。修改正文后，[核对实际改动](../../../foundation/关于内容维护.md#check-edits)。
+- 准备归档或整理时，查[Pruning 原文](../../../foundation/skills/mattpocock/writing-for-agents/SKILL.md#pruning)。修改正文后，[核对实际改动](../../../foundation/关于内容维护.md)。
 - 写入归档时读[归档条目模板](references/archive-entry.md)。综合时读[痛点文档的更新规则](../../../痛点文档.md#更新规则)。
 
 ## 综合

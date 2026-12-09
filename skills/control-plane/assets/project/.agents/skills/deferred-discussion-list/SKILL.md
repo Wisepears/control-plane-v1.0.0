@@ -17,7 +17,7 @@ disable-model-invocation: true
 
 ## 使用方法
 
-整理清单时，查[Pruning 原文](../../../foundation/skills/mattpocock/writing-for-agents/SKILL.md#pruning)，交付前[核对实际改动](../../../foundation/关于内容维护.md#check-edits)。
+整理清单时，查[Pruning 原文](../../../foundation/skills/mattpocock/writing-for-agents/SKILL.md#pruning)，交付前[核对实际改动](../../../foundation/关于内容维护.md)。
 
 - 登记和续谈有新进展时，按[追加原话](../../../ORIGINAL-INTENT.md#u130)更新[清单](../../../搁置讨论清单.md)。本轮需要先形成答复时，查[产出原则原话](../../../foundation/communication-core.md#production-principles)。
 - 讨论已有明确判断或用户明确终止时，可以主动提请归档。固定句式是「关于『{事项}』，讨论已经收敛到{判断}。可以把原条目和判断写入《搁置讨论归档》吗？」
