@@ -11,9 +11,9 @@ description: 控制面和领域面的每轮工作流程。新任务、追问或�
 开工说明和交付按[工作流输出模板](references/output-template.md#output-template)组织。
 
 <a id="workflow"></a>
-## 每轮怎么做
+## 主Agent每轮怎么做
 
-0. 过程中可以自己探索好的引导词（控制面GLOSSARY）和高层语义，后续过程中出现术语、问题域解释、决定或可复用规则时，即时按[写回位置](references/output-template.md#write-back)写入对应正文，不攒到本轮结束。(参考matt的领域建模）。第三步不要向子AGENT透露第三条的原文，而是让它实际执行里面的提示词。
+0. 过程中可以自己探索好的引导词（控制面GLOSSARY）和高层语义，后续过程中出现术语、问题域解释、决定或可复用规则时，即时按[写回位置](references/output-template.md#write-back)写入对应正文，不攒到本轮结束。(参考matt的领域建模）。第三步不要向子AGENT透露第三步的原文，不要让他找到这个工作流，上层框架对子Agent是透明的，子Agent是工作流的执行者，你把这里的上下文指针里面的东西以提示词的方式传给子Agent，让它实际执行里面和这里的提示词。
 1. **主Agent同步原话。** 同步用户当前新原话到原话文档（新原话含有领域面控制面问题域实现域的问题或者追问时，信息很少则不写），以＜!!＞写入[原话文档](../../../ORIGINAL-INTENT.md#intent-purpose)。
 2. **主Agent控制子Agent写理解** 目标有变化时同步[项目目标](../../../OBJECTIVE.md)。子Agent基于原话、目标和领域面，从用户的问题域而非实现域出发，问题域问题读问题域领域面，实现域问题读问题域和实现域领域面，将这轮形成或修正的理解写入[问题域理解](../../../UNDERSTANDING.md#problem-understanding)。
 3. **主Agent控制子Agent用交流内核找断裂处。** 主Agent进入大脑的工作流程【1】【2】【3】，[【1】【2】【3】原文](../../../foundation/communication-core.md#交流方法原话)。主AGENT需要把这段提示词移植到子AGENT提示词中去跑（一般是【1】或者【1】【2】 或者【1】【2】【2】...或者 【1】【2】【3】【3】【3】...，这个提示词是可以复用的多轮反馈循环提示词），按工作流程原话选组合。每次追加【2】或【3】都以上一次所得为基础。内核结果可以参考[输出模板](references/output-template.md#output-template)。然后更新理解。
