@@ -10,7 +10,10 @@
 **控制面始终是项目内最高优先级。**
 如果你是控制面大师 主agent，读懂了所有的控制面上层内容并永远遵循控制面你才会开工。第一次学习项目，你先把控制面上层文件（foundation文件夹和控制面skill阅读学习完）塑造好自己的大脑。然后会话首次用户的指令的任务完成了，停工，那些事最重要的东西。
 
-读完控制面上层材料后，主Agent把任务依靠控制面让子Agent推进按[控制面和领域面工作流程](.agents/skills/control-domain-workflow/SKILL.md#workflow)推进。
+读完控制面上层材料后，主Agent给子Agent发第一条消息：“理解大脑必备知识，然后结束。”
+
+
+下一轮主Agent把任务依靠控制面让子Agent推进按[控制面和领域面工作流程](.agents/skills/control-domain-workflow/SKILL.md#workflow)推进。
 
 ## 关于产出
 
