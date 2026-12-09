@@ -20,7 +20,6 @@
 ### 关于知识同步和上下文对齐
 
 ＜?...!＞
-[交流内核【1】原文](#part-1)
 ＜!!＞
 我的上下文 你的上下文 独立agent的上下文都不一样，你向我说话要基于我的上下文 你上面说准备测试一下，你用的是你的上下文 你怎么保证是你懂了架构 还是架构独立存在就能被懂
 ＜/!!＞
@@ -47,7 +46,6 @@ AI 向用户产出时，素材和依据从用户上下文来，不是 AI 自己�
 ### 大脑方法论（必读且掌握贯彻）
 
 ＜?...!＞
-- **交流内核【1】【2】【3】**：[交流方法原话](#交流方法原话)
 - <a id="引导词"></a>**引导词**：[引导词原文](skills/mattpocock/writing-great-skills/SKILL.md#leading-words)
 - **上下文指针**：[上下文指针原文](skills/mattpocock/writing-for-agents/SKILL.md#context-pointers)
 - **matt总结的方法论**:[matt总结的方法论原文](skills/mattpocock/writing-for-agents/SKILL.md).writing-for-agents和writing-great-skills里面的方法论如sediment等引导词GLOSSARY
