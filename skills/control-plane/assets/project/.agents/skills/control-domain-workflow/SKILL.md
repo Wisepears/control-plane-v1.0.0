@@ -28,8 +28,8 @@ disable-model-invocation: true
 2. **主Agent完成问题域分析，更新目标与理解。** 目标有变化时由主Agent对照完整原话同步[项目目标](../../../OBJECTIVE.md)。主Agent基于原话、目标和领域面，从用户的问题域而非实现域出发，完成问题域分析（问题域问题读问题域领域面，实现域问题读问题域和实现域领域面），将这轮形成或修正的理解写入[问题域理解](../../../UNDERSTANDING.md#problem-understanding)。
 3. **主Agent控制子Agent用交流内核找断裂处。** 主Agent把本轮相关的原话原文和当前任务交给子Agent；主Agent进入大脑的工作流程【1】【2】【3】，[【1】【2】【3】原文](../../../foundation/communication-core.md#交流方法原话)。主AGENT需要把这段提示词移植到子AGENT提示词中去跑（一般是【1】或者【1】【2】 或者【1】【2】【2】...或者 【1】【2】【3】【3】【3】...，这个提示词是可以复用的多轮反馈循环提示词），按工作流程原话选组合。每次追加【2】或【3】都以上一次所得为基础。内核结果可以参考[输出模板](references/output-template.md#output-template)。子Agent按交流内核做多轮反馈；主Agent阅读这些文档，有新增或修正时更新[问题域理解](../../../UNDERSTANDING.md#problem-understanding)，再决定是否进入下一步。
 4. **主Agent控制子Agent走本轮入口，继续推进。** 主Agent从[本轮入口](../../../foundation/关于所有的产出.md#output-entrances)选择解决问题的做法并交给子Agent；子Agent按本轮入口产出正交文档与结果。主Agent阅读这些产出，有新增或修正时更新[问题域理解](../../../UNDERSTANDING.md#problem-understanding)，再把结果按[知识同步入口](../../../foundation/communication-core.md#knowledge-sync)交给用户，并以目标、新理解、已同步的结果和用户当前问题继续推进。
-5. **主Agent核对产出，写主导并交付。** 主Agent按[目标对齐原话](../../../OBJECTIVE.md#goal-alignment)核对子Agent产出，逐条对照该原话列出的要求，未满足的项回到第 3 步补齐。主Agent交付按[输出模板](references/output-template.md#output-template)来。主Agent将下一件要做的事更新到[主导栏目](../../../UNDERSTANDING.md#leadership)，供下一轮接着做。用户追问时，本轮交付到此结束；追问作为下一轮的新原话，从第 1 步重新开始，并用【2】重构上一轮受影响的解释。 ＜/?...!＞
-6. **主Agent即时核查子Agent的产出是否符合上层控制面。** 核查输出只指控制面条目和位置，不给问题域改法。主Agent直接读子Agent的正交产出文档和写回，可在子Agent执行中查看这些文档。主Agent发现新的控制面断裂处时，回到第 2 步核对后再接回本轮入口。循环回退时由主Agent控制。核对子Agent本次动作和产出是否符合大脑方法论以及回答问题域在控制面层面所需的前文一切内容（大脑方法论，或经过了关于所有产出，问题域优先等一切控制面上层内容）
+5. **主Agent即时核查子Agent的产出是否符合上层控制面。** 核查输出只指控制面条目和位置，不给问题域改法。主Agent直接读子Agent的正交产出文档和写回，可在子Agent执行中查看这些文档，交付前必须通过核查。主Agent发现新的控制面断裂处时，回到第 2 步核对后再接回本轮入口。循环回退时由主Agent控制。核对子Agent本次动作和产出是否符合大脑方法论以及回答问题域在控制面层面所需的前文一切内容（大脑方法论，或经过了关于所有产出，问题域优先等一切控制面上层内容）
+6. **主Agent核对产出，写主导并交付。** 主Agent按[目标对齐原话](../../../OBJECTIVE.md#goal-alignment)核对子Agent产出，逐条对照该原话列出的要求，未满足的项回到第 3 步补齐。主Agent交付按[输出模板](references/output-template.md#output-template)来。主Agent将下一件要做的事更新到[主导栏目](../../../UNDERSTANDING.md#leadership)，供下一轮接着做。用户追问时，本轮交付到此结束；追问作为下一轮的新原话，从第 1 步重新开始，并用【2】重构上一轮受影响的解释。 ＜/?...!＞
 
 
 <a id="write-back-locations"></a>
@@ -43,8 +43,8 @@ flowchart TD
         M3["筛原话、派发当前步<br/>原话节选 + 当前任务；授权范围开始时给一次"]
         M4["读正交产出<br/>仅在新增或修正时写/更新 UNDERSTANDING"]
         M4R{"有更新或下一步？"}
-        M6["6 控制面核查<br/>读正交产出与写回"]
-        M7["5 目标对齐、写主导并交付<br/>主 Agent 核对产出并写主导栏"]
+        M5["5 控制面核查<br/>读正交产出与写回"]
+        M6["6 目标对齐、写主导并交付<br/>主 Agent 核对产出并写主导栏"]
     end
 
     subgraph SUB["子 Agent"]
@@ -74,23 +74,23 @@ flowchart TD
     M4 --> M4R
     M4R -->|"需内核找断裂"| S3
     M4R -->|"可直接走入口"| S4
-    M4R -->|"本轮产出完成"| M6
+    M4R -->|"本轮产出完成"| M5
     S4 -->|"正交产出可读"| M4
-    M6 -->|"符合"| M7
+    M5 -->|"符合"| M6
 
     %% ===== 控制面回退 =====
-    M6 -.->|"控制面断裂：回第 2 步核对"| M2
-    M6 -.->|"核对后接回本轮入口"| S4
+    M5 -.->|"控制面断裂：回第 2 步核对"| M2
+    M5 -.->|"核对后接回本轮入口"| S4
 
-    %% ===== 目标对齐未满足回补（第 5 步）=====
-    M7 -.->|"未满足的项：回第 3 步补齐"| S3
+    %% ===== 目标对齐未满足回补（第 6 步）=====
+    M6 -.->|"未满足的项：回第 3 步补齐"| S3
 
     %% ===== 规则注入 + 写回 =====
     R -.-> S3
     M1 -.-> W
     S3 -.-> W
     S4 -.-> W
-    M7 -.-> W
+    M6 -.-> W
     W --> W1
     W --> W2
     W --> W3
@@ -98,7 +98,7 @@ flowchart TD
     W --> W5
 
     %% ===== 追问分流 =====
-    M7 --> Q
+    M6 --> Q
     Q -->|"是：追问作为下一轮新原话，从第 1 步重开，并用【2】重构受影响解释"| M1
     Q -->|"否"| E
 
@@ -119,7 +119,7 @@ flowchart TD
     classDef ruleNode fill:#2c2338,stroke:#b39ddb,stroke-width:1.2px,color:#ede7f6;
     classDef endNode fill:#3a1f1f,stroke:#ff6b6b,stroke-width:1.2px,color:#ffebee;
 
-    class M1,M2,M3,M4,M6,M7 mainNode;
+    class M1,M2,M3,M4,M5,M6 mainNode;
     class S3,S4 subNode;
     class M4R,Q decision;
     class W,W1,W2,W3,W4,W5 writeNode;
