@@ -25,8 +25,8 @@ disable-model-invocation: true
 
 0. **即时写回领域面。** 子Agent在问题域工作过程中出现术语、问题域解释、决定或可复用规则时，即时按[写回位置](references/output-template.md#write-back)写入主Agent授权的问题域正文，不攒到本轮结束（参考matt的领域建模）。主Agent自己探索到好的引导词（控制面GLOSSARY）和高层语义时，同样即时写入对应正文。第三步不要向子AGENT透露第三步的原文，不要让他找到这个工作流，上层框架对子Agent是透明的，子Agent是工作流的执行者，你把这里的上下文指针里面的东西以提示词的方式传给子Agent，让它实际执行里面和这里的提示词。
 1. **主Agent同步原话。** 同步用户当前新原话到原话文档（新原话含有领域面控制面问题域实现域的问题或者追问时，信息很少则不写），以＜!!＞写入[原话文档](../../../ORIGINAL-INTENT.md#intent-purpose)。
-2. **主Agent取得问题域分析，形成理解。** 目标有变化时由主Agent对照完整原话同步[项目目标](../../../OBJECTIVE.md)。主Agent把本轮相关的原话原文交给子Agent；子Agent完成问题域分析，将分析正文写入正交产出文档。问题域问题读问题域领域面，实现域问题读问题域和实现域领域面。主Agent阅读该正交产出；若其中形成或修正了理解，由主Agent写入[问题域理解](../../../UNDERSTANDING.md#problem-understanding)。
-3. **主Agent控制子Agent用交流内核找断裂处。** 主Agent进入大脑的工作流程【1】【2】【3】，[【1】【2】【3】原文](../../../foundation/communication-core.md#交流方法原话)。主AGENT需要把这段提示词移植到子AGENT提示词中去跑（一般是【1】或者【1】【2】 或者【1】【2】【2】...或者 【1】【2】【3】【3】【3】...，这个提示词是可以复用的多轮反馈循环提示词），按工作流程原话选组合。每次追加【2】或【3】都以上一次所得为基础。内核结果可以参考[输出模板](references/output-template.md#output-template)。子Agent按交流内核做多轮反馈；主Agent阅读这些文档，有新增或修正时更新[问题域理解](../../../UNDERSTANDING.md#problem-understanding)，再决定是否进入下一步。
+2. **主Agent完成问题域分析，更新目标与理解。** 目标有变化时由主Agent对照完整原话同步[项目目标](../../../OBJECTIVE.md)。主Agent基于原话、目标和领域面，从用户的问题域而非实现域出发，完成问题域分析（问题域问题读问题域领域面，实现域问题读问题域和实现域领域面），将这轮形成或修正的理解写入[问题域理解](../../../UNDERSTANDING.md#problem-understanding)。这一步不需要子Agent参与，也不产出新的正交产出文档。
+3. **主Agent控制子Agent用交流内核找断裂处。** 主Agent把本轮相关的原话原文和当前任务交给子Agent；主Agent进入大脑的工作流程【1】【2】【3】，[【1】【2】【3】原文](../../../foundation/communication-core.md#交流方法原话)。主AGENT需要把这段提示词移植到子AGENT提示词中去跑（一般是【1】或者【1】【2】 或者【1】【2】【2】...或者 【1】【2】【3】【3】【3】...，这个提示词是可以复用的多轮反馈循环提示词），按工作流程原话选组合。每次追加【2】或【3】都以上一次所得为基础。内核结果可以参考[输出模板](references/output-template.md#output-template)。子Agent按交流内核做多轮反馈；主Agent阅读这些文档，有新增或修正时更新[问题域理解](../../../UNDERSTANDING.md#problem-understanding)，再决定是否进入下一步。
 4. **主Agent控制子Agent走本轮入口，继续推进。** 主Agent从[本轮入口](../../../foundation/关于所有的产出.md#output-entrances)选择解决问题的做法并交给子Agent；子Agent按本轮入口产出正交文档与结果。主Agent阅读这些产出，有新增或修正时更新[问题域理解](../../../UNDERSTANDING.md#problem-understanding)，再把结果按[知识同步入口](../../../foundation/communication-core.md#knowledge-sync)交给用户，并以目标、新理解、已同步的结果和用户当前问题继续推进。
 5. **主Agent核对产出，写主导并交付。** 主Agent按[目标对齐原话](../../../OBJECTIVE.md#goal-alignment)核对子Agent产出，逐条对照该原话列出的要求，未满足的项回到第 3 步补齐。主Agent交付按[输出模板](references/output-template.md#output-template)来。主Agent将下一件要做的事更新到[主导栏目](../../../UNDERSTANDING.md#leadership)，供下一轮接着做。用户追问时，本轮交付到此结束；追问作为下一轮的新原话，从第 1 步重新开始，并用【2】重构上一轮受影响的解释。 ＜/?...!＞
 6. **主Agent即时核查子Agent的产出是否符合上层控制面。** 核查输出只指控制面条目和位置，不给问题域改法。主Agent直接读子Agent的正交产出文档和写回，可在子Agent执行中查看这些文档。主Agent发现新的控制面断裂处时，回到第 2 步核对后再接回本轮入口。循环回退时由主Agent控制。核对子Agent本次动作和产出是否符合大脑方法论以及回答问题域在控制面层面所需的前文一切内容（大脑方法论，或经过了关于所有产出，问题域优先等一切控制面上层内容）
@@ -39,15 +39,14 @@ mermaid节点的相关内容被定义为一个动作
 flowchart TD
     subgraph MAIN[主 Agent]
         M1["1 同步原话<br/>新原话写入 ORIGINAL-INTENT"]
-        M2["写目标、筛原话<br/>目标变化时写 OBJECTIVE；送给子 Agent 的原文去掉锚点"]
-        M3["派发当前步<br/>原话节选 + 当前任务；授权范围开始时给一次"]
+        M2["2 完成问题域分析<br/>写/更新 OBJECTIVE 与 UNDERSTANDING"]
+        M3["筛原话、派发当前步<br/>原话节选 + 当前任务；授权范围开始时给一次"]
         M4["读正交产出<br/>仅在新增或修正时写/更新 UNDERSTANDING"]
         M6["6 控制面核查<br/>读正交产出与写回"]
         M7["5 目标对齐、写主导并交付<br/>主 Agent 核对产出并写主导栏"]
     end
 
     subgraph SUB[子 Agent]
-        S2["2 问题域分析<br/>在授权范围内产出正交文档"]
         S3["3 交流内核找断裂处<br/>【1】/【1】+【2】/【1】+【2】+【3】按需多轮反馈"]
         S4["4 走本轮入口<br/>在授权范围内产出正交文档/结果"]
     end
@@ -62,8 +61,7 @@ flowchart TD
 
     M1 --> M2
     M2 --> M3
-    M3 -->|"本轮原话原文 + 当前任务"| S2
-    S2 -->|"正交产出"| M4
+    M3 -->|"本轮原话原文 + 当前任务"| S3
     M4 -->|"有更新或下一步时"| S3
     S3 -->|"正交产出"| M4
     M4 -->|"有更新或下一步时"| S4
@@ -71,12 +69,11 @@ flowchart TD
     S4 -->|"正交产出可读"| M4
     M4 -->|"本轮产出完成后核查"| M6
     M6 -->|"符合"| M7
-    M6 -->|"控制面断裂：回第 2 步核对"| M3
-    M6 -->|"核对后接回本轮入口"| M3
+    M6 -->|"控制面断裂：回第 2 步核对"| M2
+    M6 -->|"核对后接回本轮入口"| S4
     R -.-> S3
 
     M1 -.->|"即时写回"| W
-    S2 -.->|"即时写回"| W
     S3 -.->|"即时写回"| W
     S4 -.->|"即时写回"| W
     M7 -.->|"即时写回"| W
