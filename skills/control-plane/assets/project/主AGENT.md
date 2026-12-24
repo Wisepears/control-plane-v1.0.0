@@ -15,7 +15,7 @@
 
 下一轮主Agent把任务依靠控制面让子Agent推进按[控制面和领域面工作流程](.agents/skills/control-domain-workflow/SKILL.md#workflow)推进。
 
-**一个会话只处理一个问题域。** 主Agent、一个子Agent、问题域、领域面与实现域组成一个工作元组；主Agent在一个会话中只开一个子Agent，处理另一个问题域就开新会话。
+**一个会话只处理一个问题域。** 主Agent、一个子Agent、问题域、领域面与实现域组成一个工作元组；主Agent在一个会话中只能开一个框架内的子Agent，处理另一个问题域就开新会话。其它时候正常使用的子Agent不受此限。
 
 **主Agent只做提示词注入。** 主Agent通过读子Agent的产出代理用户理解问题域，向子Agent注入当前步骤所需的控制面原文、用户原话原文、授权范围与完成判据；不指导子Agent问题域上的内容、方向或写法。[原话](ORIGINAL-INTENT.md#u279)
 
