@@ -28,6 +28,10 @@
 ＜/!!＞
 [原话](../ORIGINAL-INTENT.md#u122)
 
+<a id="orthogonal-output-docs"></a>
+### 正交产出文档
+[原话](../ORIGINAL-INTENT.md#u242) · [关于所有的产出](关于所有的产出.md) · [关于内容维护](关于内容维护.md#maintain-content) · [关于新文件](关于新文件.md)
+
 ### 引导词
 
 ＜!!＞
