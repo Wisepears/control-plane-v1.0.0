@@ -23,7 +23,7 @@
 1. **最终验收。** 本轮节点流序如“A->B->C...”，供核对是否跳步。 [Premature Completion](../../../../foundation/skills/mattpocock/writing-great-skills/GLOSSARY.md#premature-completion)
 2. **目标进展。** 本轮解决了什么。说明子Agent最终进展。
 3. **展示子Agent的即时写回** 展示写回【内容】到【位置】，依据【出处】。 [写回位置](../SKILL.md#write-back-locations)
-3. **[下一步主导](../../../../UNDERSTANDING.md#leadership)。**
+3. **下一步主导。** 写下一件要做的事、它要解决的缺口，子Agent更新到[主导栏目](../../../../UNDERSTANDING.md#leadership)。
 
 ## 主体
 
