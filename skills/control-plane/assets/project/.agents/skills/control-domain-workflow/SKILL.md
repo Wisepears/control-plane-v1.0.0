@@ -37,56 +37,94 @@ mermaid展示了workflow的一个工作流程
 mermaid节点的相关内容被定义为一个动作
 ```mermaid
 flowchart TD
-    subgraph MAIN[主 Agent]
+    subgraph MAIN["主 Agent"]
         M1["1 同步原话<br/>新原话写入 ORIGINAL-INTENT"]
         M2["2 完成问题域分析<br/>写/更新 OBJECTIVE 与 UNDERSTANDING"]
         M3["筛原话、派发当前步<br/>原话节选 + 当前任务；授权范围开始时给一次"]
         M4["读正交产出<br/>仅在新增或修正时写/更新 UNDERSTANDING"]
+        M4R{"有更新或下一步？"}
         M6["6 控制面核查<br/>读正交产出与写回"]
         M7["5 目标对齐、写主导并交付<br/>主 Agent 核对产出并写主导栏"]
     end
 
-    subgraph SUB[子 Agent]
+    subgraph SUB["子 Agent"]
         S3["3 交流内核找断裂处<br/>【1】/【1】+【2】/【1】+【2】+【3】按需多轮反馈"]
         S4["4 走本轮入口<br/>在授权范围内产出正交文档/结果"]
     end
 
+    subgraph WRITE["0 即时写回面"]
+        direction LR
+        W["0 即时写回"]
+        W1["术语 → GLOSSARY"]
+        W2["公理定理 → AXIOMS"]
+        W3["决定 → ADR"]
+        W4["协作规则 → 协作收获"]
+        W5["基于框架得到的其他正交产出文档"]
+    end
+
     R["内核派发原文规则<br/>【2】正文给【1】【2】全文<br/>【3】正文给【1】【2】【3】全文<br/>每次独立一次对话"]
+    Q["用户追问？"]
+    E["本轮结束"]
 
-    W["0 即时写回"]
-    W1["术语 → GLOSSARY"]
-    W2["公理定理 → AXIOMS"]
-    W3["决定 → ADR"]
-    W4["协作规则 → 协作收获"]
-
+    %% ===== 主流程 =====
     M1 --> M2
     M2 --> M3
     M3 -->|"本轮原话原文 + 当前任务"| S3
-    M4 -->|"有更新或下一步时"| S3
     S3 -->|"正交产出"| M4
-    M4 -->|"有更新或下一步时"| S4
-    S4 -->|"本轮内新断裂处"| S3
+    M4 --> M4R
+    M4R -->|"需内核找断裂"| S3
+    M4R -->|"可直接走入口"| S4
+    M4R -->|"本轮产出完成"| M6
     S4 -->|"正交产出可读"| M4
-    M4 -->|"本轮产出完成后核查"| M6
     M6 -->|"符合"| M7
-    M6 -->|"控制面断裂：回第 2 步核对"| M2
-    M6 -->|"核对后接回本轮入口"| S4
+
+    %% ===== 控制面回退 =====
+    M6 -.->|"控制面断裂：回第 2 步核对"| M2
+    M6 -.->|"核对后接回本轮入口"| S4
+
+    %% ===== 目标对齐未满足回补（第 5 步）=====
+    M7 -.->|"未满足的项：回第 3 步补齐"| S3
+
+    %% ===== 规则注入 + 写回 =====
     R -.-> S3
-
-    M1 -.->|"即时写回"| W
-    S3 -.->|"即时写回"| W
-    S4 -.->|"即时写回"| W
-    M7 -.->|"即时写回"| W
-
+    M1 -.-> W
+    S3 -.-> W
+    S4 -.-> W
+    M7 -.-> W
     W --> W1
     W --> W2
     W --> W3
     W --> W4
+    W --> W5
 
-    Q["用户追问？"]
+    %% ===== 追问分流 =====
     M7 --> Q
     Q -->|"是：追问作为下一轮新原话，从第 1 步重开，并用【2】重构受影响解释"| M1
-    Q -->|"否"| E["本轮结束"]
+    Q -->|"否"| E
+
+    %% ===== 深色背景线条 =====
+    linkStyle 0,1,2,4,5,6,7,9,23,24,25 stroke:#e6e6e6,stroke-width:1.8px
+    linkStyle 3,8 stroke:#5dade2,stroke-width:2.2px
+    linkStyle 10,11 stroke:#ff6b6b,stroke-width:2.2px,stroke-dasharray:6 4
+    linkStyle 12 stroke:#ffa500,stroke-width:2.2px,stroke-dasharray:6 4
+    linkStyle 13 stroke:#b39ddb,stroke-width:1.8px,stroke-dasharray:4 4
+    linkStyle 14,15,16,17 stroke:#bdbdbd,stroke-width:1.5px,stroke-dasharray:4 4
+    linkStyle 18,19,20,21,22 stroke:#9e9e9e,stroke-width:1.4px
+
+    %% ===== 深色底 + 亮字 =====
+    classDef mainNode fill:#1e2a38,stroke:#5dade2,stroke-width:1.5px,color:#e6f0fa;
+    classDef subNode fill:#1e3320,stroke:#66bb6a,stroke-width:1.5px,color:#e8f5e9;
+    classDef decision fill:#3a3018,stroke:#f0c419,stroke-width:1.5px,color:#fff8e1;
+    classDef writeNode fill:#2a2a2a,stroke:#9e9e9e,stroke-width:1.2px,color:#e0e0e0;
+    classDef ruleNode fill:#2c2338,stroke:#b39ddb,stroke-width:1.2px,color:#ede7f6;
+    classDef endNode fill:#3a1f1f,stroke:#ff6b6b,stroke-width:1.2px,color:#ffebee;
+
+    class M1,M2,M3,M4,M6,M7 mainNode;
+    class S3,S4 subNode;
+    class M4R,Q decision;
+    class W,W1,W2,W3,W4,W5 writeNode;
+    class R ruleNode;
+    class E endNode;
 ```
 
 ## 文内原话参考（In-file reference）
